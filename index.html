@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Camera Access Test</title>
+    <style>
+        #videoFeed {
+            width: 100%;
+            max-width: 500px;
+            background-color: #333;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Webcam Access</h2>
+    <video id="videoFeed" autoplay playsinline></video>
+    <br>
+    <button id="startBtn">Start Camera</button>
+
+    <script>
+        const video = document.getElementById('videoFeed');
+        const button = document.getElementById('startBtn');
+
+        button.addEventListener('click', async () => {
+            try {
+                // Requesting permission for video
+                const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+                // Displaying the stream in the video element
+                video.srcObject = stream;
+            } catch (err) {
+                console.error("Error accessing camera: ", err);
+                alert("Could not access camera. Make sure you are using HTTPS or localhost.");
+            }
+        });
+    </script>
+
+</body>
+</html>
